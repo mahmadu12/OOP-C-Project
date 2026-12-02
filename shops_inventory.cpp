@@ -43,11 +43,19 @@ int main(){
    
 
     Inventory inventory[]= {{"P001", "Rice (5kg)", 120.00, 15},
-                            {"P002", "Cooking Oil (1L)", 45.00, 8}};
+                            {"P002", "Cooking Oil (1L)", 45.00, 8},
+                            {"P003","Sugar (1kg)", 18.00, 20},
+                            {"P004", "Milk (Tin)", 25.00, 5},
+                            {"P005", "Biscuit", 8.00, 30},
+                            {"P006", "Soft Drink", 12.00, 4},
+                            {"P007", "Sardine", 15.00, 12},
+                            {"P008", "Tomato Paste", 10.00, 18}};
+                            
+
 
     //inventory[0].displayItem();
 
-    displayAll(inventory, 2);
+    displayAll(inventory, 8);
 
 
     return 0;
