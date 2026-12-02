@@ -62,6 +62,16 @@ void addItem(std::vector<Inventory>& items) {
     double price;
     int quantity;
 
+    //auto gernerateID 
+    int number = items.size() + 1;
+    id = "P";
+    if (number < 10){
+        id += "00";
+    }else if (number < 100){
+        id += "0";
+    }
+    id += std::to_string(number);
+
     std::cout << "Enter product ID: ";
     std::cin >> id;
     std::cout << "Enter product name: ";
