@@ -1,0 +1,178 @@
+END-OF-SEMESTER PROJECT
+COURSE: OBJECT-ORIENTED PROGRAMMING WITH C++
+Project Title: Mini Shop Inventory and Sales Management System
+                    Scenario / Case Study
+
+Ama owns a small provision shop called Ama's Mini Mart located in her community. 
+She sells everyday items:
+-rice
+-cooking oil
+-sugar 
+-milk 
+-biscuits 
+-soft drinks 
+-other household products
+
+Initially, Ama managed her shop by writing down the products she purchased,their 
+-quantities
+-the items customers bought in a notebook. 
+
+However, as her business grew, she began
+experiencing several challenges.
+Sometimes, 
+-she would sell a product without realizing that it was almost out of stock. 
+-She struggled to determine the total cost of a customer's purchases,
+-calculate discounts 
+-keep accurate records of daily sales.
+
+She also occasionally discovered that the quantities written in her notebook did not match the actual products remaining in her shop.
+
+One afternoon, a customer came into the shop and purchased three different products. Ama
+calculated the total manually but made a mistake in the final amount. The customer also
+qualified for a discount, which Ama forgot to apply.
+Realizing that her manual approach was becoming inefficient, Ama decided to hire you as a
+software developer to design a Mini Shop Inventory and Sales Management System using C++.
+
+The system should allow Ama to 
+-manage her products
+-monitor stock levels 
+-process customer purchases
+-calculate bills 
+-generate receipts automatically.
+
+
+Your task is to design and implement this system using the principles of Object-Oriented Programming (OOP).
+
+
+
+SAMPLE DATA
+Use the following sample products to initialize the shop's inventory.
+Product ID Product Name Unit Price (GH₵) Quantity
+P001 Rice (5kg) 120.00 15
+P002 Cooking Oil (1L) 45.00 8
+P003 Sugar (1kg) 18.00 20
+P004 Milk (Tin) 25.00 5
+P005 Biscuit 8.00 30
+P006 Soft Drink 12.00 4
+P007 Sardine 15.00 12
+P008 Tomato Paste 10.00 18
+Assumption: A product is considered low in stock when its available quantity is 5 or fewer
+units.
+PROJECT REQUIREMENTS (20 Marks)
+QUESTION 1: Class Design and Product Management
+Ama wants the system to maintain accurate information about every product in her shop.
+a. Create a class called Product to represent an individual product. Each product should have
+the following attributes:
+• Product ID
+• Product name
+• Unit price
+• Available quantity
+b. Apply encapsulation by making the attributes private and providing appropriate public
+member functions to access and modify them.
+c. Implement a constructor that initializes a product with its ID, name, unit price and quantity.
+d. Create a class called Inventory to manage all the products in the shop.
+e. Implement the following operations in the Inventory class:
+• Add a new product to the inventory.
+• Update the price of an existing product.
+• Update the stock quantity of an existing product.
+• Search for a product using its product ID.
+• Display all available products.
+• Display products whose quantities are 5 or fewer units.
+f. Initialize the inventory using the sample data provided above.
+QUESTION 2: Customer Purchase and Sales Processing
+A customer named Kofi visits Ama's shop and purchases the following items:
+Product ID Product Name Quantity Purchased
+P001 Rice (5kg) 1
+P002 Cooking Oil (1L) 2
+P005 Biscuit 3
+P006 Soft Drink 2
+Ama wants the system to calculate the customer's bill automatically.
+a. Create a class called OrderItem to represent an individual product purchased by a
+customer. It should store the product information and the quantity purchased.
+b. Create a class called Order to represent a customer's purchase. The Order class should
+contain one or more OrderItem objects.
+c. Implement appropriate constructors for the classes.
+d. Implement member functions to:
+• Add products to an order.
+• Calculate the subtotal for each order item.
+• Calculate the total cost of all items in an order.
+• Display the items purchased, their quantities, unit prices and individual subtotals.
+e. Before completing a sale, the system must check whether the requested quantities are
+available in the inventory. If any product has insufficient stock, the sale must not be
+completed.
+f. After a successful sale, automatically reduce the available stock quantities in the inventory.
+QUESTION 3: Discount Calculation and Receipt Generation
+Ama wants to reward customers who spend more money in her shop.
+She introduces the following discount policy:
+Purchase Amount Discount
+Below GH₵100 No discount
+GH₵100 – GH₵199.99 5%
+GH₵200 and above 10%
+a. Implement the discount calculation in your system.
+b. Calculate the discount amount based on the customer's purchase total.
+c. Calculate the final amount payable after deducting the discount.
+d. Create a class called Receipt that generates and displays a receipt containing:
+• Shop name: Ama's Mini Mart
+• Customer name
+• Transaction date or transaction number
+• Products purchased
+• Quantities purchased
+• Unit prices
+• Individual item totals
+• Subtotal
+• Discount percentage and discount amount
+• Final amount payable
+e. Using Kofi's purchase information in Question 2, demonstrate how the system calculates
+the final amount payable and generates his receipt.
+QUESTION 4: System Integration and Demonstration
+Develop a complete, menu-driven console application that integrates all the features of the
+system.
+Your program should display a menu similar to the following:
+1. Add New Product
+2. Update Product Price
+3. Update Product Quantity
+4. Search for Product
+5. Display All Products
+6. Display Low-Stock Products
+7. Process Customer Purchase
+8. Display Sales Receipt
+9. Exit
+The system should allow Ama to select an operation, provide the necessary information and
+view the corresponding results.
+Additional requirements:
+• Prevent the addition of duplicate product IDs.
+• Prevent negative product prices and stock quantities.
+• Prevent customers from purchasing quantities greater than the available stock.
+• Ensure that stock is updated only after a successful transaction.
+• Display appropriate error messages when invalid information is entered.
+• Organize your program into appropriate classes rather than implementing the entire
+system inside the main() function.
+QUESTION 5: Object-Oriented Programming Design and Application
+Answer the following questions based on your implementation.
+a. Identify three classes in your system and explain the responsibility of each class.
+b. Explain how encapsulation is implemented in your Product class. Give examples from
+your code.
+c. Explain the relationship between the Order and OrderItem classes. Why is this
+relationship important in the system?
+d. What is a constructor in C++? Identify two constructors you implemented in your project
+and explain their purposes.
+e. Assume Ama wants to introduce a special discount for customers who purchase in bulk,
+different from the existing discount policy.
+Explain how you could use inheritance and polymorphism to implement different discount
+policies without significantly changing the existing Order class.
+Note: You are not required to implement polymorphism unless you choose to extend the
+project.
+SUBMISSION REQUIREMENTS
+1. 2. Submit the complete C++ source code (.cpp file).
+Include screenshots showing the program running successfully.
+3. Include a short report with Question 5 (maximum 3pages) explaining:
+o The classes implemented and their responsibilities.
+o The OOP concepts demonstrated.
+o How the system processes a customer purchase.
+o Challenges encountered and how they were resolved.
+4. Ensure that your program compiles and executes successfully.
+IMPORTANT: This is a group project. Students are expected to demonstrate their
+understanding of Object-Oriented Programming principles through their own
+implementation. Code should be properly structured, commented and presented.
+Lecturer : Yawson Emmanuel Nketsia
+Faculty Assistant : Akua Nkrumah
