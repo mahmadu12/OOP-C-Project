@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <iomanip>
 
 
 
@@ -25,19 +26,34 @@ Inventory() : Inventory("unknown","unknown", 0.0, 0) {};
 
 Inventory(std::string item_ID,std::string item_Name) : Inventory( item_ID, item_Name, 0.0, 0){}
 
-void displayItem()const{
-    std::cout << pdt_ID << "\t\t" << pdt_Name << "\t\t" << pdt_Price << "\t\t\t" << pdt_Quantity << std::endl;
-}
+void displayItem() const {
+        std::cout << std::left
+                  << std::setw(12) << pdt_ID
+                  << std::setw(22) << pdt_Name
+                  << std::right
+                  << std::setw(18) << std::fixed << std::setprecision(2) << pdt_Price
+                  << std::setw(12) << pdt_Quantity
+                  << '\n';
+    }
     
 
 };
 
-void displayAll(const Inventory items[], int size){
-    std::cout << "Product ID\tProduct Name\t\tUnit Price (GHS)\tQuantity" << std::endl;
-    for(int i = 0; i < size ; i++){
+void displayAll(const Inventory items[], int size) {
+    std::cout << std::left
+              << std::setw(12) << "Product ID"
+              << std::setw(22) << "Product Name"
+              << std::right
+              << std::setw(18) << "Unit Price (GHS)"
+              << std::setw(12) << "Quantity"
+              << '\n';
+    std::cout << std::string(64, '-') << '\n';
+
+    for (int i = 0; i < size; i++) {
         items[i].displayItem();
     }
 }
+
 int main(){
 
    
