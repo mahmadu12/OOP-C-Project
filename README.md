@@ -101,6 +101,7 @@ Pull before every working session, and commit source files only, not compiled bi
 
 - Mohammed (`mahmadu12`)
 - Honoré (`honore-nduwayo`)
-- Add the remaining group members' full names here
+- Andrey
+- Ocran
 
 Lecturer: Yawson Emmanuel Nketsia. Faculty Assistant: Akua Nkrumah.
