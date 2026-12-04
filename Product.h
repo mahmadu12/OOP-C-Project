@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include <string>
 #include <iomanip>
@@ -6,18 +7,18 @@ class Product
 {
 private:
     std::string pdt_ID;
-    std::string pdt_Name;
-    double pdt_Price;
-    int pdt_Quantity;
+    std::string pdt_Name{"unknown"};
+    double pdt_Price{0.0};
+    int pdt_Quantity{0};
 
 public:
     // Master Constructor
     Product(std::string item_ID, std::string item_Name, double item_Price, int item_Quantity)
     {
         pdt_ID = item_ID;
-        pdt_Name = item_Name;
-        pdt_Price = item_Price;
-        pdt_Quantity = item_Quantity;
+        setName(item_Name);
+        setPrice(item_Price);
+        setQuantity(item_Quantity);
     }
 
     // Default Constructor (takes no arguments)

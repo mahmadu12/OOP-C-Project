@@ -1,7 +1,12 @@
+#pragma once
 #include <iostream>
 #include <string>
 #include <vector>
+#include <iomanip>
+#include <cctype>
 #include "Product.h"
+
+const int LOW_STOCK_LIMIT = 5;
 
 class Inventory {
 private:
@@ -20,21 +25,17 @@ private:
         };
     }
 
-    std::string generateNextID() const {
-        int number = products.size() + 1;
-        std::string id = "P";
-        if (number < 10) {
-            id += "00";
-        } else if (number < 100) {
-            id += "0";
+    std::string toUpper(std::string text) const {
+        for (size_t i = 0; i < text.size(); i++) {
+            text[i] = std::toupper(static_cast<unsigned char>(text[i]));
         }
-        id += std::to_string(number);
-        return id;
+        return text;
     }
 
     int findIndex(const std::string& id) const {
+        std::string wanted = toUpper(id);
         for (size_t i = 0; i < products.size(); i++) {
-            if (products[i].getID() == id) {
+            if (products[i].getID() == wanted) {
                 return static_cast<int>(i);
             }
         }
@@ -57,21 +58,25 @@ public:
         loadSampleData();
     }
 
-    void displayAll() const {
-        printHeader();
-        for (size_t i = 0; i < products.size(); i++) {
-            products[i].displayItem();
-        }
+    bool idExists(const std::string& id) const {
+        return findIndex(id) != -1;
     }
 
-    bool searchByID(const std::string& id) const {
-        int index = findIndex(id);
-        if (index == -1) {
-            return false;
-        }
-        printHeader();
-        products[index].displayItem();
-        return true;
+    // Builds the next free ID (P009, P010, ...) and never returns one that is taken
+    std::string generateNextID() const {
+        int number = products.size() + 1;
+        std::string id;
+        do {
+            id = "P";
+            if (number < 10) {
+                id += "00";
+            } else if (number < 100) {
+                id += "0";
+            }
+            id += std::to_string(number);
+            number++;
+        } while (idExists(id));
+        return id;
     }
 
     bool addProduct(std::string name, double price, int quantity) {
@@ -85,5 +90,52 @@ public:
 
         products.push_back(newProduct);
         return true;
+    }
+
+    bool updatePrice(const std::string& id, double newPrice) {
+        int index = findIndex(id);
+        if (index == -1) {
+            return false;
+        }
+        return products[index].setPrice(newPrice);
+    }
+
+    bool updateQuantity(const std::string& id, int newQuantity) {
+        int index = findIndex(id);
+        if (index == -1) {
+            return false;
+        }
+        return products[index].setQuantity(newQuantity);
+    }
+
+    bool searchByID(const std::string& id) const {
+        int index = findIndex(id);
+        if (index == -1) {
+            return false;
+        }
+        printHeader();
+        products[index].displayItem();
+        return true;
+    }
+
+    void displayAll() const {
+        printHeader();
+        for (size_t i = 0; i < products.size(); i++) {
+            products[i].displayItem();
+        }
+    }
+
+    bool displayLowStock() const {
+        bool found = false;
+        for (size_t i = 0; i < products.size(); i++) {
+            if (products[i].getQuantity() <= LOW_STOCK_LIMIT) {
+                if (!found) {
+                    printHeader();
+                    found = true;
+                }
+                products[i].displayItem();
+            }
+        }
+        return found;
     }
 };
