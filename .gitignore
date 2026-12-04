@@ -2,3 +2,6 @@
 *.out
 *.exe
 .DS_Store
+Inventory
+shops_inventory
+test_main
