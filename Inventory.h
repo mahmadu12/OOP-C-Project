@@ -43,6 +43,7 @@ private:
     }
 
     void printHeader() const {
+        std::cout << std::string(64, '*') << '\n';
         std::cout << std::left
                   << std::setw(12) << "Product ID"
                   << std::setw(22) << "Product Name"
@@ -50,7 +51,7 @@ private:
                   << std::setw(18) << "Unit Price (GHS)"
                   << std::setw(12) << "Quantity"
                   << '\n';
-        std::cout << std::string(64, '-') << '\n';
+        std::cout << std::string(64, '*') << '\n';
     }
 
 public:
