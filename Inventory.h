@@ -59,9 +59,37 @@ public:
         loadSampleData();
     }
 
-    bool idExists(const std::string& id) const {
+        bool idExists(const std::string& id) const {
         return findIndex(id) != -1;
     }
+
+    // Gives the caller a copy of the product with this ID (false if there is none)
+    bool getProduct(const std::string& id, Product& result) const {
+        int index = findIndex(id);
+        if (index == -1) {
+            return false;
+        }
+        result = products[index];
+        return true;
+    }
+
+    // True only if the product exists and at least this many units are in stock
+    bool hasStock(const std::string& id, int quantity) const {
+        int index = findIndex(id);
+        if (index == -1 || quantity <= 0) {
+            return false;
+        }
+        return products[index].getQuantity() >= quantity;
+    }
+
+    // Takes units out of stock (false if the ID is unknown or there is not enough)
+bool reduceStock(const std::string& id, int quantity) {
+    int index = findIndex(id);
+    if (index == -1 || quantity <= 0) {
+        return false;
+    }
+    return products[index].setQuantity(products[index].getQuantity() - quantity);
+}
 
     // Builds the next free ID (P009, P010, ...) and never returns one that is taken
     std::string generateNextID() const {
