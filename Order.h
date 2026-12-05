@@ -4,12 +4,14 @@
 #include <string>
 #include <vector>
 #include "OrderItem.h"
+#include "Inventory.h"
 
 class Order
 {
 private:
     std::string customerName{"unknown"};
     std::vector<OrderItem> items;
+    bool completed{false};
 
     // Position of a product on this order, or -1 if it is not on it
     int findItemIndex(const std::string& id) const
@@ -43,6 +45,7 @@ public:
     }
 
     std::string getCustomerName() const { return customerName; }
+    bool isCompleted() const { return completed; }
 
     // Read-only access to the items (used by Receipt)
     const std::vector<OrderItem>& getItems() const { return items; }
@@ -50,7 +53,7 @@ public:
     // Add a product to the order
     bool addItem(const Product& product, int quantity)
     {
-        if (quantity <= 0)
+        if (completed || quantity <= 0)
         {
             return false;
         }
@@ -75,6 +78,60 @@ public:
             total += items[i].getSubtotal();
         }
         return total;
+    }
+
+    // Is every item available in the inventory? Changes nothing.
+    // If not, 'problem' lists each item that is short.
+    bool checkStock(const Inventory& inventory, std::string& problem) const
+    {
+        problem = "";
+
+        for (size_t i = 0; i < items.size(); i++)
+        {
+            if (!inventory.hasStock(items[i].getProductID(), items[i].getQuantity()))
+            {
+                int inStock = 0;
+                Product available;
+                if (inventory.getProduct(items[i].getProductID(), available))
+                {
+                    inStock = available.getQuantity();
+                }
+
+                problem += " - " + items[i].getProductName()
+                         + ": requested " + std::to_string(items[i].getQuantity())
+                         + ", only " + std::to_string(inStock) + " in stock\n";
+            }
+        }
+
+        return problem.empty();
+    }
+
+    // Complete the sale: check EVERYTHING first, and reduce stock only if all of it is available
+    bool completeSale(Inventory& inventory, std::string& problem)
+    {
+        if (completed)
+        {
+            problem = " - This order has already been completed.\n";
+            return false;
+        }
+        if (items.empty())
+        {
+            problem = " - The order is empty.\n";
+            return false;
+        }
+        if (!checkStock(inventory, problem))
+        {
+            return false;                       // nothing was changed
+        }
+
+        for (size_t i = 0; i < items.size(); i++)
+        {
+            inventory.reduceStock(items[i].getProductID(), items[i].getQuantity());
+        }
+
+        completed = true;
+        problem = "";
+        return true;
     }
 
     // Show the items purchased and the total
