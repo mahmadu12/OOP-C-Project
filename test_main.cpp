@@ -1,6 +1,6 @@
 #include <iostream>
 #include <string>
-#include "Inventory.h"
+#include "Order.h"
 
 // display the menu options
 void showMenu() {
@@ -84,7 +84,7 @@ void menuUpdateQuantity(Inventory& inventory) {
     }
 }
 
-void menuSearch(const Inventory& inventory) {
+void menuhandleSearch(const Inventory& inventory) {
     std::string id;
     std::cout << "Enter product ID: ";
     std::getline(std::cin, id);
@@ -97,6 +97,58 @@ void menuSearch(const Inventory& inventory) {
 void menuLowStock(const Inventory& inventory) {
     if (!inventory.displayLowStock()) {
         std::cout << "No low-stock products.\n";
+    }
+}
+
+void menuProcessPurchase(Inventory& inventory) {
+    std::string customer;
+    std::cout << "Customer name: ";
+    std::getline(std::cin, customer);
+    while (customer.empty()) {
+        std::cout << "Name cannot be empty. Customer name: ";
+        std::getline(std::cin, customer);
+    }
+
+    Order order(customer);
+
+    // keep asking for items until the user types 0
+    while (true) {
+        std::string id;
+        int quantity;
+        Product product;
+
+        std::cout << "Product ID (0 to finish): ";
+        std::getline(std::cin, id);
+        if (id == "0") {
+            break;
+        }
+
+        if (!inventory.getProduct(id, product)) {
+            std::cout << "No product with ID " << id << " found.\n";
+            continue;
+        }
+
+        std::cout << "Quantity of " << product.getName() << ": ";
+        std::cin >> quantity;
+        std::cin.ignore();
+
+        if (quantity <= 0) {
+            std::cout << "Quantity must be at least 1.\n";
+        } else if (!inventory.hasStock(id, quantity)) {
+            std::cout << "Only " << product.getQuantity() << " of "
+                      << product.getName() << " in stock.\n";
+        } else if (order.addItem(product, quantity)) {
+            std::cout << "Added " << quantity << " x " << product.getName() << ".\n";
+        }
+    }
+
+    // the final, complete check happens here, and stock is reduced only if it passes
+    std::string problem;
+    if (order.completeSale(inventory, problem)) {
+        std::cout << "\nSale completed.\n\n";
+        order.displayItems();
+    } else {
+        std::cout << "\nSale not completed:\n" << problem;
     }
 }
 
@@ -114,12 +166,12 @@ int main() {
             case 1: menuAddProduct(inventory);      break;
             case 2: menuUpdatePrice(inventory);     break;
             case 3: menuUpdateQuantity(inventory);  break;
-            case 4: menuSearch(inventory);          break;
-            case 5: inventory.displayAll();           break;
+            case 4: menuhandleSearch(inventory);    break;
+            case 5: inventory.displayAll();         break;
             case 6: menuLowStock(inventory);        break;
-            case 7:
-            case 8: std::cout << "Coming soon (Questions 2 and 3).\n"; break;
-            case 9: std::cout << "Goodbye.\n";        break;
+            case 7: menuProcessPurchase(inventory); break;
+            case 8: std::cout << "Coming soon (Question 3).\n"; break;
+            case 9: std::cout << "Goodbye.\n";      break;
             default: std::cout << "Unknown option.\n";
         }
     } while (choice != 9);
