@@ -44,6 +44,9 @@ public:
 
     std::string getCustomerName() const { return customerName; }
 
+    // Read-only access to the items (used by Receipt)
+    const std::vector<OrderItem>& getItems() const { return items; }
+    
     // Add a product to the order
     bool addItem(const Product& product, int quantity)
     {
