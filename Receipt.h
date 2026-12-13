@@ -29,9 +29,17 @@ private:
     static std::string currentDateTime()
     {
         std::time_t now = std::time(nullptr);
+        std::tm *localTime = std::localtime(&now);
         char buffer[32];
-        std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M", std::localtime(&now));
-        return buffer;
+
+        // localtime() can fail and return nullptr, so check before using it
+        // (safety check taken from Ocran's Start.cpp)
+        if (localTime != nullptr &&
+            std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M", localTime) > 0)
+        {
+            return buffer;
+        }
+        return "date unavailable";
     }
 
 public:

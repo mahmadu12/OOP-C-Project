@@ -370,7 +370,7 @@ private:
     void handleDisplayAll() const
     {
         std::cout << "\n--- All Products ---\n";
-        inventory.displayAll();
+        inventory.displayAllProducts();
     }
 
     // ------------------------------------------------------------------
@@ -491,7 +491,7 @@ private:
 
         // Show what the customer is buying before the sale is finalised
         std::cout << "\nOrder summary:\n";
-        order.displayItems();
+        order.displayOrder();
 
         // Step 3: final stock check and stock reduction (all-or-nothing)
         std::string problem;

@@ -15,8 +15,8 @@ process customer purchases, calculate bills with discounts and print receipts.
 | 4. Search for Product | Looks up a product by ID | Done |
 | 5. Display All Products | Prints the inventory as a table | Done |
 | 6. Display Low-Stock Products | Lists products with 5 or fewer units | Done |
-| 7. Process Customer Purchase | Builds an order, checks stock, reduces stock after a successful sale | In progress |
-| 8. Display Sales Receipt | Shows the receipt with discount and final amount | In progress |
+| 7. Process Customer Purchase | Builds an order, checks stock, reduces stock after a successful sale | Done |
+| 8. Display Sales Receipt | Lists every sale and shows any receipt with its discount and final amount | Done |
 | 9. Exit | Quits the program | Done |
 
 Discount policy: below GH₵100 gets no discount, GH₵100 to GH₵199.99 gets 5%,
@@ -43,10 +43,18 @@ and GH₵200 and above gets 10%.
 
 ```
 OOP-C-Project/
-├── Product.h        # Product class
-├── Inventory.h      # Inventory class (uses Product.h)
-├── test_main.cpp    # Menu-driven program (main)
-├── lab_brief.txt    # Text copy of the project brief
+├── Product.h         # Product class (Q1)
+├── Inventory.h       # Inventory class (Q1)
+├── OrderItem.h       # OrderItem class (Q2)
+├── Order.h           # Order class: totals, stock check, completeSale (Q2)
+├── Discount.h        # Discount policy (Q3)
+├── Receipt.h         # Receipt class (Q3)
+├── ShopApp.h         # Menu-driven application class (Q4)
+├── test_main.cpp     # main(): creates a ShopApp and runs it
+├── receipt_demo.cpp  # Kofi's purchase demo (Q3 e)
+├── tests/            # small test programs for Product, Inventory and Order
+├── make_single_file.sh  # joins everything into one AmasMiniMart.cpp for submission
+├── lab_brief.txt     # Text copy of the project brief
 └── README.md
 ```
 
@@ -58,6 +66,14 @@ Requires a C++17 compiler (g++ or clang++).
 g++ -std=c++17 -Wall -Wextra test_main.cpp -o shop
 ./shop
 ```
+
+The small test programs are built from the project folder, for example:
+
+```bash
+g++ -std=c++17 -I . tests/test_order.cpp -o test_order && ./test_order
+```
+
+For submission, `bash make_single_file.sh` creates the single file `AmasMiniMart.cpp`.
 
 On Windows use `shop.exe` instead of `./shop`.
 

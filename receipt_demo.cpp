@@ -21,7 +21,7 @@ int main()
     kofi.addItem(biscuit, 3);
     kofi.addItem(softDrink, 2);
 
-    kofi.displayItems();
+    kofi.displayOrder();
 
     double total = kofi.getTotal();
     std::cout << std::fixed << std::setprecision(2)
