@@ -113,7 +113,7 @@ public:
     }
 
 private:
-    // 0.10 -> "10%", 0.05 -> "5%", 0.0 -> "0%"
+    // 0.10 becomes "10%", 0.05 becomes "5%", 0.0 becomes "0%"
     static std::string formatPercent(double rate)
     {
         return std::to_string(static_cast<int>(std::round(rate * 100.0))) + "%";

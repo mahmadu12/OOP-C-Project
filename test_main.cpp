@@ -1,9 +1,9 @@
 // ============================================================================
-//  test_main.cpp  -  entry point of the program
+//  test_main.cpp: entry point of the program
 //
-//  All the work is done by the ShopApp class (see ShopApp.h). main() only
-//  creates the application and starts it, so the system is organised into
-//  classes instead of being written inside main().
+//  The ShopApp class (see ShopApp.h) does all the work. main() only creates
+//  the application and starts it, so the system is organised into classes
+//  instead of being written inside main().
 //
 //  Build:  g++ -std=c++17 -Wall -Wextra test_main.cpp -o shop
 //  Run:    ./shop

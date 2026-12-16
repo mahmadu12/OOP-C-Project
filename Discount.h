@@ -2,12 +2,12 @@
 #include <cmath>
 
 // Discount policy for Ama's Mini Mart (Question 3 a, b, c)
-//   Below GHS 100          -> no discount
-//   GHS 100 - GHS 199.99   -> 5%
-//   GHS 200 and above      -> 10%
+//   Below GHS 100          : no discount
+//   GHS 100 to GHS 199.99  : 5%
+//   GHS 200 and above      : 10%
 //
 // All members are static, so the policy is used without creating an object:
-//   Discount::getRate(258.00)  -> 0.10
+//   Discount::getRate(258.00) returns 0.10
 class Discount
 {
 private:

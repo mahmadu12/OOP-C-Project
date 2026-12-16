@@ -1,19 +1,19 @@
 #pragma once
 // ============================================================================
-//  ShopApp.h  -  Question 4: System Integration and Demonstration
+//  ShopApp.h: Question 4, System Integration and Demonstration
 //
-//  ShopApp is the "application" class. It owns the shop's Inventory and the
-//  list of receipts, shows the menu, and connects every other class:
+//  ShopApp is the application class. It owns the shop's Inventory and the
+//  list of receipts, shows the menu, and connects the other classes:
 //
-//      Product    -> one product (data + validation)
-//      Inventory  -> all products (add, update, search, stock)
-//      OrderItem  -> one line of a customer's purchase
-//      Order      -> a customer's purchase (checks stock, reduces stock)
-//      Discount   -> the discount policy (0%, 5%, 10%)
-//      Receipt    -> the printed receipt for a finished sale
+//      Product    : one product (data and validation)
+//      Inventory  : all products (add, update, search, stock)
+//      OrderItem  : one line of a customer's purchase
+//      Order      : a customer's purchase (checks stock, reduces stock)
+//      Discount   : the discount policy (0%, 5%, 10%)
+//      Receipt    : the printed receipt for a finished sale
 //
-//  main() only has to create a ShopApp and call run(), so the whole system is
-//  NOT implemented inside main(), as the brief requires.
+//  main() only creates a ShopApp and calls run(), so the system is not
+//  implemented inside main(), as the brief requires.
 // ============================================================================
 
 #include <iostream>
