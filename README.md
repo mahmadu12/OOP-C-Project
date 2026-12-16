@@ -28,7 +28,7 @@ Discount policy: a total below GH₵100 gets no discount, GH₵100 to GH₵199.9
 | `Order` | One customer's purchase: a list of `OrderItem` objects, the total, and the stock check before checkout. |
 | `Discount` | The discount policy, with static functions for the rate, the discount amount and the final amount. |
 | `Receipt` | Builds and prints the receipt: items, subtotal, discount percentage and amount, and the final amount. |
-| `ShopApp` | The application class. It owns the inventory and the receipts, shows the menu and reads input safely, so `main()` stays tiny. |
+| `ShopSystem` | The menu-driven program class. It owns the inventory and the receipts, shows the menu, checks every input and runs each option, so `main()` stays tiny. |
 
 ## OOP concepts used
 
@@ -47,8 +47,8 @@ OOP-C-Project/
 ├── Order.h          Order class: totals, stock check, completeSale (Q2)
 ├── Discount.h       Discount policy (Q3)
 ├── Receipt.h        Receipt class (Q3)
-├── ShopApp.h        Menu-driven application class (Q4)
-├── test_main.cpp    main(): creates a ShopApp and runs it
+├── shop_system.h    Menu-driven program class (Q4)
+├── test_main.cpp    main(): creates a ShopSystem and runs it
 └── README.md
 ```
 
@@ -63,7 +63,7 @@ g++ -std=c++17 -Wall -Wextra test_main.cpp -o shop
 
 On Windows, run `shop.exe` instead of `./shop`.
 
-You only compile `test_main.cpp`. It includes `ShopApp.h`, which pulls in all the other headers.
+You only compile `test_main.cpp`. It includes `shop_system.h`, which pulls in all the other headers.
 
 ## Sample data
 
