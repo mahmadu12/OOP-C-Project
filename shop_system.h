@@ -12,6 +12,8 @@
 //    - option 8 lists the saved receipts and shows one of them
 //    - the stock check also happens when each item is entered
 //    - input that ends (for example Ctrl+D) no longer repeats forever
+//    - numbers and names are read as a whole line and checked completely, so
+//      entries such as "5abc", "2.5" for a quantity or a name of only spaces are rejected
 // ============================================================================
 
 // Standard library headers for string handling, character checks, math validation, I/O, stream limits, and smart pointers
@@ -20,10 +22,10 @@
 #include <cmath>
 #include <iomanip>   // added: aligned columns in the receipt list
 #include <iostream>
-#include <limits>
 #include <memory>
 #include <string>
 #include <vector>    // added: the list of saved receipts
+#include <exception> // added: catching the errors thrown by std::stoi and std::stod
 
 // Project domain headers for inventory management, customer orders and receipts
 #include "Inventory.h"
@@ -84,67 +86,75 @@ private:
         return normalized;
     }
 
-    // Clears error flags and discards remaining characters up to the next newline
-    static void flushLine() {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    // added: reads one whole line from the keyboard; returns false when the input has ended
+    bool readLine(std::string& line) {
+        if (!std::getline(std::cin, line)) {
+            inputClosed_ = true;
+            return false;
+        }
+        return true;
     }
 
     // Prompts repeatedly until a valid integer is entered
-    // changed: no longer static, so it can record that the input has ended
+    // changed: the whole line must be a number, so "5abc" and "2.5" are rejected
     int promptInt(const std::string& prompt) {
         while (true) {
             std::cout << prompt;
-            int value{};
-            if (std::cin >> value) {
-                flushLine();
-                return value;
+            std::string line;
+            if (!readLine(line)) {
+                return 0; // the input ended, so stop asking
             }
-            // added: the input ended, so stop asking
-            if (std::cin.eof()) {
-                inputClosed_ = true;
-                return 0;
+            line = trim(line);
+            try {
+                size_t used = 0;
+                const int value = std::stoi(line, &used);
+                if (used == line.size()) {
+                    return value;
+                }
+            } catch (const std::exception&) {
+                // not a number, or too large for an int: fall through to the error message
             }
             std::cout << "Error: Expected a valid integer.\n";
-            flushLine();
         }
     }
 
     // Prompts repeatedly until a finite, non-negative number is entered
-    // changed: no longer static (same reason as promptInt)
+    // changed: the whole line must be a number (same idea as promptInt)
     double promptDouble(const std::string& prompt) {
         while (true) {
             std::cout << prompt;
-            double value{};
-            if (std::cin >> value) {
-                flushLine();
-                if (std::isfinite(value) && value >= 0.0) {
-                    return value;
-                }
-                std::cout << "Error: Value must be a finite, non-negative number.\n";
-                continue;
+            std::string line;
+            if (!readLine(line)) {
+                return 0.0; // the input ended, so stop asking
             }
-            // added: the input ended, so stop asking
-            if (std::cin.eof()) {
-                inputClosed_ = true;
-                return 0.0;
+            line = trim(line);
+            try {
+                size_t used = 0;
+                const double value = std::stod(line, &used);
+                if (used == line.size()) {
+                    if (std::isfinite(value) && value >= 0.0) {
+                        return value;
+                    }
+                    std::cout << "Error: Value must be a finite, non-negative number.\n";
+                    continue;
+                }
+            } catch (const std::exception&) {
+                // not a number: fall through to the error message
             }
             std::cout << "Error: Expected a valid number.\n";
-            flushLine();
         }
     }
 
     // Prompts repeatedly until a non-empty line of text is entered
-    // changed: no longer static (same reason as promptInt)
+    // changed: a line of only spaces counts as empty, and spaces at both ends are removed
     std::string promptString(const std::string& prompt) {
         while (true) {
             std::cout << prompt;
-            std::string value;
-            // added: the input ended, so stop asking
-            if (!std::getline(std::cin, value)) {
-                inputClosed_ = true;
-                return "0";
+            std::string line;
+            if (!readLine(line)) {
+                return "0"; // the input ended, so stop asking
             }
+            const std::string value = trim(line);
             if (!value.empty()) {
                 return value;
             }
