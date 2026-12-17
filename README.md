@@ -26,8 +26,7 @@ Discount policy: a total below GH₵100 gets no discount, GH₵100 to GH₵199.9
 | `Inventory` | Owns the collection of products and handles add, update, search, display and low-stock checks. Starts with the sample data. |
 | `OrderItem` | One line of a purchase: a product snapshot, the quantity bought and the subtotal. |
 | `Order` | One customer's purchase: a list of `OrderItem` objects, the total, and the stock check before checkout. |
-| `Discount` | The discount policy, with static functions for the rate, the discount amount and the final amount. |
-| `Receipt` | Builds and prints the receipt: items, subtotal, discount percentage and amount, and the final amount. |
+| `Receipt` | Builds and prints the receipt: items, subtotal, discount percentage and amount, and the final amount. `Receipt.h` also holds the discount functions for the rate, the discount amount and the final amount. |
 | `ShopSystem` | The menu-driven program class. It owns the inventory and the receipts, shows the menu, checks every input and runs each option, so `main()` stays tiny. |
 
 ## OOP concepts used
@@ -45,8 +44,7 @@ OOP-C-Project/
 ├── Inventory.h      Inventory class (Q1)
 ├── OrderItem.h      OrderItem class (Q2)
 ├── Order.h          Order class: totals, stock check, completeSale (Q2)
-├── Discount.h       Discount policy (Q3)
-├── Receipt.h        Receipt class (Q3)
+├── Receipt.h        Discount functions and Receipt class (Q3)
 ├── shop_system.h    Menu-driven program class (Q4)
 ├── test_main.cpp    main(): creates a ShopSystem and runs it
 └── README.md

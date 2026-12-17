@@ -8,7 +8,7 @@
 //  these changes were made (each is marked "added" or "changed" below):
 //    - the menu numbers and labels now follow the project brief
 //    - option 7 builds the order and completes the sale in one step
-//    - the Discount and Receipt classes are used after every sale
+//    - the discount and Receipt code (Receipt.h) is used after every sale
 //    - option 8 lists the saved receipts and shows one of them
 //    - the stock check also happens when each item is entered
 //    - input that ends (for example Ctrl+D) no longer repeats forever
@@ -30,7 +30,7 @@
 // Project domain headers for inventory management, customer orders and receipts
 #include "Inventory.h"
 #include "Order.h"
-#include "Receipt.h" // added: receipt and discount for every completed sale
+#include "Receipt.h" // added: discount and receipt for every completed sale
 
 // Creating a class to coordinate the menu, user input validation, and inventory workflows
 class ShopSystem {
@@ -358,7 +358,7 @@ private:
         }
         std::cout << "\nSale completed. Stock has been updated.\n";
 
-        // added: build the receipt (the Discount class works out the discount), show it and keep it
+        // added: build the receipt (it works out the discount), show it and keep it
         Receipt receipt(order, nextTransactionNo_);
         ++nextTransactionNo_;
         receipt.display();

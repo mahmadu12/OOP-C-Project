@@ -1,121 +1,115 @@
 #pragma once
-#include <iostream>
+
+// ============================================================================
+//  Receipt.h: Question 3, Discount Calculation and Receipt Generation
+//
+//  The discount functions and the Receipt class were written by Ocran. When
+//  the team's files were combined into one system, these changes were made
+//  (each is marked "added" or "changed" below):
+//    - the file is now a header with the includes it needs
+//    - the discount amount is rounded to two decimal places
+//    - the Receipt takes the transaction number as a second argument, because
+//      the final Order class has no order number
+//    - the Receipt reads the total with Order::getTotal()
+//    - the Receipt has two more getters, for the customer name and final amount
+//      (used by menu option 8)
+// ============================================================================
+
+#include <cmath>    // added: rounding the discount
+#include <ctime>
 #include <iomanip>
+#include <iostream>
 #include <string>
 #include <vector>
-#include <ctime>
-#include "Order.h"
-#include "Discount.h"
+
+#include "Order.h"  // added: the Receipt reads a finished Order and its OrderItem lines
 
 const std::string SHOP_NAME = "Ama's Mini Mart";
 
-// Receipt (Question 3 d)
-// Takes a snapshot of a finished order, works out the discount and
-// final amount once, and can then print itself any number of times.
-class Receipt
-{
+// Returns the discount rate for a purchase total: 10% from GHS 200, 5% from GHS 100, otherwise none
+double calculateDiscountRate(double total) {
+    if (total >= 200.0) {
+        return 0.10;
+    }
+    if (total >= 100.0) {
+        return 0.05;
+    }
+    return 0.0;
+}
+
+// Returns the discount amount for a purchase total
+// changed: rounded to two decimal places, so the printed amounts always add up
+double calculateDiscountAmount(double total) {
+    return std::round(total * calculateDiscountRate(total) * 100.0) / 100.0;
+}
+
+// Returns the amount the customer pays after the discount
+double calculateFinalAmount(double total) {
+    return total - calculateDiscountAmount(total);
+}
+
+class Receipt {
 private:
-    std::string shopName;
-    std::string customerName;
-    int transactionNo{0};
-    std::string dateTime;
-    std::vector<OrderItem> items;
-    double subtotal{0.0};
-    double discountRate{0.0};   // fraction, e.g. 0.10
-    double discountAmount{0.0};
-    double finalAmount{0.0};
+    std::string shopName_;
+    std::string customerName_;
+    int transactionNo_;
+    std::string dateTime_;
+    std::vector<OrderItem> items_;
+    double subtotal_;
+    double discountRate_;
+    double discountAmount_;
+    double finalAmount_;
 
-    // Current local date and time as text, e.g. "2026-12-05 07:30"
-    static std::string currentDateTime()
-    {
+    static std::string getCurrentDateTime() {
         std::time_t now = std::time(nullptr);
-        std::tm *localTime = std::localtime(&now);
+        std::tm* localTime = std::localtime(&now);
         char buffer[32];
-
-        // localtime() can fail and return nullptr, so check before using it
-        // (safety check taken from Ocran's Start.cpp)
         if (localTime != nullptr &&
-            std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M", localTime) > 0)
-        {
-            return buffer;
+            std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", localTime) > 0) {
+            return std::string(buffer);
         }
+        // changed: no invented date when the clock cannot be read
         return "date unavailable";
     }
 
 public:
-    // Builds the receipt from an order and a transaction number
-    Receipt(const Order &order, int number)
-    {
-        shopName = SHOP_NAME;
-        customerName = order.getCustomerName();
-        transactionNo = number;
-        dateTime = currentDateTime();
-        items = order.getItems();
+    // changed: the transaction number is passed in, and the total comes from getTotal()
+    Receipt(const Order& order, int transactionNo)
+        : shopName_(SHOP_NAME),
+          customerName_(order.getCustomerName()),
+          transactionNo_(transactionNo),
+          dateTime_(getCurrentDateTime()),
+          items_(order.getItems()),
+          subtotal_(order.getTotal()),
+          discountRate_(calculateDiscountRate(subtotal_)),
+          discountAmount_(calculateDiscountAmount(subtotal_)),
+          finalAmount_(calculateFinalAmount(subtotal_)) {}
 
-        subtotal = order.getTotal();
-        discountRate = Discount::getRate(subtotal);
-        discountAmount = Discount::getAmount(subtotal);
-        finalAmount = Discount::getFinalAmount(subtotal);
-    }
+    int getTransactionNo() const { return transactionNo_; }
+    // added: used by menu option 8
+    std::string getCustomerName() const { return customerName_; }
+    double getFinalAmount() const { return finalAmount_; }
 
-    // Getters
-    int getTransactionNo() const { return transactionNo; }
-    std::string getCustomerName() const { return customerName; }
-    double getSubtotal() const { return subtotal; }
-    double getDiscountAmount() const { return discountAmount; }
-    double getFinalAmount() const { return finalAmount; }
+    void display() const {
+        std::cout << shopName_ << "\n";
+        std::cout << "SALES RECEIPT\n";
+        std::cout << "Transaction No: TXN-" << transactionNo_ << '\n';
+        std::cout << "Date & Time: " << dateTime_ << '\n';
+        std::cout << "Customer Name: " << customerName_ << '\n';
+        std::cout << "Product | Qty | Unit Price (GHS) | Total (GHS)\n";
 
-    // Print the full receipt
-    void display() const
-    {
-        const int width = 74;
-
-        std::cout << '\n'
-                  << std::string(width, '=') << '\n'
-                  << std::right
-                  << std::setw((width + static_cast<int>(shopName.size())) / 2) << shopName << '\n'
-                  << std::string(width, '=') << '\n';
-        std::cout << "Customer       : " << customerName << '\n'
-                  << "Transaction No : " << transactionNo << '\n'
-                  << "Date           : " << dateTime << '\n'
-                  << "(amounts in GHS)\n"
-                  << std::string(width, '-') << '\n';
-
-        std::cout << std::left
-                  << std::setw(12) << "Product ID"
-                  << std::setw(22) << "Product Name"
-                  << std::right
-                  << std::setw(10) << "Qty"
-                  << std::setw(16) << "Unit Price"
-                  << std::setw(14) << "Item Total"
-                  << '\n'
-                  << std::string(width, '-') << '\n';
-
-        for (size_t i = 0; i < items.size(); i++)
-        {
-            items[i].displayRow();
+        std::cout << std::fixed << std::setprecision(2);
+        for (const OrderItem& item : items_) {
+            std::cout << item.getProductName() << " | "
+                      << item.getQuantity() << " | "
+                      << item.getUnitPrice() << " | "
+                      << item.getSubtotal() << '\n';
         }
 
-        std::cout << std::string(width, '-') << '\n'
-                  << std::fixed << std::setprecision(2)
-                  << std::left << std::setw(60) << "Subtotal"
-                  << std::right << std::setw(14) << subtotal << '\n';
-
-        std::cout << std::left << std::setw(60)
-                  << ("Discount (" + formatPercent(discountRate) + ")")
-                  << std::right << std::setw(14) << discountAmount << '\n';
-
-        std::cout << std::string(width, '=') << '\n'
-                  << std::left << std::setw(60) << "FINAL AMOUNT PAYABLE"
-                  << std::right << std::setw(14) << finalAmount << '\n'
-                  << std::string(width, '=') << '\n'
-                  << std::right << std::setw((width + 31) / 2) << "Thank you for shopping with us!" << '\n';
-    }
-
-private:
-    // 0.10 becomes "10%", 0.05 becomes "5%", 0.0 becomes "0%"
-    static std::string formatPercent(double rate)
-    {
-        return std::to_string(static_cast<int>(std::round(rate * 100.0))) + "%";
+        std::cout << "Subtotal: GHS " << subtotal_ << '\n';
+        std::cout << "Discount (" << static_cast<int>(discountRate_ * 100) << "%): -GHS "
+                  << discountAmount_ << '\n';
+        std::cout << "FINAL AMOUNT PAYABLE: GHS " << finalAmount_ << '\n';
+        std::cout << "Thank you for shopping at " << shopName_ << "!\n\n";
     }
 };
