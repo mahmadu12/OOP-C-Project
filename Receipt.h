@@ -19,6 +19,7 @@
 #include <ctime>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -90,26 +91,44 @@ public:
     std::string getCustomerName() const { return customerName_; }
     double getFinalAmount() const { return finalAmount_; }
 
+    // added: builds text such as "GHS 258.00" so the amount lines up as one block
+    static std::string moneyText(const std::string& prefix, double amount) {
+        std::ostringstream out;
+        out << prefix << std::fixed << std::setprecision(2) << amount;
+        return out.str();
+    }
+
+    // changed: the lines are aligned in columns so the receipt reads like a till slip
     void display() const {
+        const std::string line(62, '-');
         std::cout << shopName_ << "\n";
         std::cout << "SALES RECEIPT\n";
         std::cout << "Transaction No: TXN-" << transactionNo_ << '\n';
         std::cout << "Date & Time: " << dateTime_ << '\n';
         std::cout << "Customer Name: " << customerName_ << '\n';
-        std::cout << "Product | Qty | Unit Price (GHS) | Total (GHS)\n";
+        std::cout << line << '\n';
+        std::cout << std::left << std::setw(26) << "Product" << std::right
+                  << std::setw(5) << "Qty" << std::setw(17) << "Unit Price (GHS)"
+                  << std::setw(14) << "Total (GHS)" << '\n';
+        std::cout << line << '\n';
 
         std::cout << std::fixed << std::setprecision(2);
         for (const OrderItem& item : items_) {
-            std::cout << item.getProductName() << " | "
-                      << item.getQuantity() << " | "
-                      << item.getUnitPrice() << " | "
-                      << item.getSubtotal() << '\n';
+            std::cout << std::left << std::setw(26) << item.getProductName() << std::right
+                      << std::setw(5) << item.getQuantity()
+                      << std::setw(17) << item.getUnitPrice()
+                      << std::setw(14) << item.getSubtotal() << '\n';
         }
 
-        std::cout << "Subtotal: GHS " << subtotal_ << '\n';
-        std::cout << "Discount (" << static_cast<int>(discountRate_ * 100) << "%): -GHS "
-                  << discountAmount_ << '\n';
-        std::cout << "FINAL AMOUNT PAYABLE: GHS " << finalAmount_ << '\n';
+        std::cout << line << '\n';
+        std::cout << std::left << std::setw(44) << "Subtotal:" << std::right
+                  << std::setw(18) << moneyText("GHS ", subtotal_) << '\n';
+        std::cout << std::left << std::setw(44)
+                  << ("Discount (" + std::to_string(static_cast<int>(discountRate_ * 100)) + "%):")
+                  << std::right << std::setw(18) << moneyText("-GHS ", discountAmount_) << '\n';
+        std::cout << std::left << std::setw(44) << "FINAL AMOUNT PAYABLE:" << std::right
+                  << std::setw(18) << moneyText("GHS ", finalAmount_) << '\n';
+        std::cout << line << '\n';
         std::cout << "Thank you for shopping at " << shopName_ << "!\n\n";
     }
 };
